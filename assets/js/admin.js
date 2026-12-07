@@ -34,10 +34,10 @@
       ${Store.mode === 'local' ? '<div class="demo-box">데모: <code>admin</code> / <code>admin1234</code></div>' : ''}
       <div class="auth-switch"><a class="brand" href="index.html">사용자 화면으로</a></div></div></div>`;
     // 로그인 화면: 체험용 관리자 계정 안내 (누르면 입력)
-    if (Store.publicInfo) Store.publicInfo().then((d) => { const L = ((d && d.demoAccounts) || []).filter((a) => a.admin); const f = $('#lf'); if (!L.length || !f) return;
-      f.insertAdjacentHTML('afterend', `<div class="demo-box" style="margin-top:16px"><b style="color:var(--text)">체험용 관리자 계정</b> <span class="dim">· 누르면 바로 입력됩니다 · 조회만 가능</span>${L.map((a, i) => `<button type="button" class="demo-acc" data-adm="${i}"><span>${esc(a.label)}</span><code>${esc(a.id)}</code> / <code>${esc(a.pw)}</code></button>`).join('')}</div>`);
+    if (Store.publicInfo) Store.publicInfo().then((d) => { const L = [{ label: '운영 관리자', id: 'admin', pw: '1234' }, ...((d && d.demoAccounts) || []).filter((a) => a.admin)]; const f = $('#lf'); if (!f) return;
+      f.insertAdjacentHTML('afterend', `<div class="demo-box" style="margin-top:16px"><b style="color:var(--text)">관리자 계정</b> <span class="dim">· 누르면 바로 입력됩니다</span>${L.map((a, i) => `<button type="button" class="demo-acc" data-adm="${i}"><span>${esc(a.label)}</span><code>${esc(a.id)}</code> / <code>${esc(a.pw)}</code></button>`).join('')}</div>`);
       $$('[data-adm]').forEach((b) => (b.onclick = () => { const a = L[+b.dataset.adm]; f.u.value = a.id; f.p.value = a.pw; f.querySelector('.btn-brand').focus(); }));
-      if (/demo=1/.test(location.search) && L[0]) { f.u.value = L[0].id; f.p.value = L[0].pw; }
+      if (/demo=1/.test(location.search) && L[1]) { f.u.value = L[1].id; f.p.value = L[1].pw; }
     }).catch(() => {});
     $('#lf').onsubmit = async (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); try { await Store.login(f.u, f.p); location.reload(); } catch (er) { U.toast(er.message, true); } };
   }

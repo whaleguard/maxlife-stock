@@ -18,7 +18,9 @@
   function login() {
     root.innerHTML = `<div class="auth-form" style="min-height:100vh"><div class="auth-card"><div style="margin-bottom:28px">${U.logo()}</div><h1>파트너 포털</h1><p class="sub">지사·파트너 계정으로 로그인하세요. 계정은 본사 관리자가 발급합니다.</p>
       <form id="lf"><div class="field"><label>파트너 아이디</label><input class="input" name="u" autocomplete="username" required></div><div class="field"><label>비밀번호</label><input class="input" type="password" name="p" autocomplete="current-password" required></div><button class="btn btn-brand btn-block btn-lg">로그인</button></form>
+      <div class="demo-box" style="margin-top:16px"><b style="color:var(--text)">지사 계정</b> <span class="dim">· 누르면 바로 입력됩니다</span><button type="button" class="demo-acc" id="pDemo"><span>본사 직영 지사</span><code>admin1</code> / <code>admin1</code></button></div>
       <div class="auth-switch"><a class="brand" href="index.html">MAX라이프 주식 바로가기</a></div></div></div>`;
+    { const d = $('#pDemo'); if (d) d.onclick = () => { const f = $('#lf'); f.u.value = 'admin1'; f.p.value = 'admin1'; f.querySelector('.btn-brand').focus(); }; }
     $('#lf').onsubmit = async (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const b = e.target.querySelector('button'); b.disabled = true; try { const r = await call('p_login', { username: f.u, pw: f.p }); token = r.token; localStorage.setItem('mls.ptoken', token); boot(); } catch (er) { U.toast(er.message, true); b.disabled = false; } };
   }
   const NAV = [['dash', '대시보드', ICON.chart], ['users', '내 회원', ICON.users], ['trades', '거래 내역', ICON.chart], ['cash', '입출금 내역', ICON.bank], ['stats', '통계', ICON.list], ['comm', '수수료 내역', ICON.coin], ['wd', '정산 신청', ICON.bank], ['subs', '하부 파트너', ICON.users], ['inq', '본사 문의', ICON.doc], ['acct', '내 계정', ICON.gear]];
